@@ -69,47 +69,48 @@ PLATOON = System("platoon", platoon, [SignalInput("throttle", 0, 1), SignalInput
                                   "brake": PiecewiseConstant.uniform(10, HORIZON)})
 
 PROBLEMS = [
-    Problem("platoon_gap", PLATOON, "always[0,100] d4 < 32",
+    Problem("platoon_gap", PLATOON, "always[0,100] d4 < 36.7",
             counterexample={
                 "throttle": [0.6551, 0.9682, 0.9834, 0.1263, 0.1865, 0.9971, 0.8819, 0.5747, 0.398, 0.6974],
                 "brake": [0.0318, 0.0074, 0.0211, 0.412, 0.9208, 0.4919, 0.4924, 0.9063, 0.3487, 0.5105]},
             landscape="smooth", tags=("archcomplike",),
-            description="Like ARCH-COMP CC1: open a gap of 32 m before the last car. A strong acceleration of the "
+            description="Like ARCH-COMP CC1: open a gap of 36.7 m before the last car. A strong acceleration of the "
                         "leader is amplified down the platoon."),
-    Problem("platoon_close_up", PLATOON, "always[0,70] eventually[0,30] d4 < 22",
+    Problem("platoon_close_up", PLATOON, "always[0,70] eventually[0,30] d4 < 25",
             counterexample={
                 "throttle": [0.0869, 0.5816, 0.7054, 0.8791, 0.935, 0.8692, 0.914, 0.9679, 0.4978, 0.3625],
                 "brake": [0.421, 0.0763, 0.1954, 0.1048, 0.0296, 0.0912, 0.0169, 0.0664, 0.4483, 0.3587]},
             landscape="smooth", tags=("archcomplike",),
-            description="Like ARCH-COMP CC2 (always eventually): keep the last gap above 22 m for 30 s, which "
+            description="Like ARCH-COMP CC2 (always eventually): keep the last gap at 25 m or more for 30 s, which "
                         "needs the platoon to drive fast for that long."),
-    Problem("platoon_lead_or_tail", PLATOON, "always[0,80] ((always[0,20] d1 <= 32) or (eventually[0,20] d4 >= 40))",
+    Problem("platoon_lead_or_tail", PLATOON, "always[0,80] ((always[0,20] d1 <= 32) or (eventually[0,20] d4 >= 14.3))",
             counterexample={
-                "throttle": [0.2013, 0.5411, 0.9947, 0.9924, 0.1357, 0.934, 0.576, 0.1831, 0.2436, 0.2971],
-                "brake": [0.8371, 0.0353, 0.3329, 0.0608, 0.8998, 0.0144, 0.3142, 0.2461, 0.3718, 0.0619]},
+                "throttle": [0.4078, 0.9501, 0.2905, 0.2964, 0.4276, 0.7348, 0.0984, 0.9684, 0.7071, 0.3158],
+                "brake": [0.7855, 0.0068, 0.89, 0.1209, 0.2726, 0.805, 0.9923, 0.0145, 0.5384, 0.7151]},
             landscape="multimodal", tags=("archcomplike",),
             description="Like ARCH-COMP CC3: within 20 s, open the first gap beyond 32 m without the last gap "
-                        "reaching 40 m. The disjunction makes the robustness the larger of two distances."),
-    Problem("platoon_settle", PLATOON, "always[0,65] eventually[0,30] always[0,5] d4 <= 18",
+                        "reaching 14.3 m. The disjunction makes the robustness the larger of two distances."),
+    Problem("platoon_settle", PLATOON, "always[0,65] eventually[0,30] always[0,5] d4 <= 27.5",
             counterexample={
                 "throttle": [0.6457, 0.9278, 0.9312, 0.9729, 0.7719, 0.9912, 0.1816, 0.212, 0.1786, 0.4279],
                 "brake": [0.0176, 0.0384, 0.0336, 0.0456, 0.0766, 0.2597, 0.0536, 0.1346, 0.1054, 0.6655]},
             landscape="multimodal", tags=("archcomplike",),
             description="Like ARCH-COMP CC4 (three nested operators): for 35 s, never keep the last gap at most "
-                        "18 m for 5 s in a row."),
+                        "27.5 m for 5 s in a row."),
     Problem("platoon_follow", PLATOON,
-            "always[0,72] eventually[0,8] ((always[0,5] d1 >= 20) -> (always[5,20] d4 >= 16))",
+            "always[0,72] eventually[0,8] ((always[0,5] d1 >= 20) -> (always[5,20] d4 >= 4.2))",
             counterexample={
                 "throttle": [0.3303, 0.1086, 0.4959, 0.9103, 0.6789, 0.6188, 0.9925, 0.9604, 0.0943, 0.4118],
                 "brake": [0.528, 0.2992, 0.3898, 0.6597, 0.1438, 0.0962, 0.0548, 0.1176, 0.9919, 0.5057]},
             landscape="multimodal", tags=("archcomplike",),
-            description="Like ARCH-COMP CC5: a wide first gap for 13 s while the last gap drops below 16 m: the "
+            description="Like ARCH-COMP CC5: a wide first gap for 13 s while the last gap drops below 4.2 m: the "
                         "leader speeds up while the tail is still slow."),
-    Problem("platoon_collision", PLATOON, "always[0,50] (d1 > 2 and d2 > 2 and d3 > 2 and d4 > 2)",
+    Problem("platoon_collision", PLATOON, "always[0,14] (d1 > 0.5 and d2 > 0.5 and d3 > 0.5 and d4 > 0.5)",
             counterexample={
-                "throttle": [0.6434, 0.9912, 0.1583, 0.4969, 0.3899, 0.8799, 0.7576, 0.4392, 0.8572, 0.0743],
-                "brake": [0.2222, 0.001, 0.985, 0.7993, 0.9571, 0.7899, 0.3938, 0.0166, 0.0781, 0.9071]},
+                "throttle": [0.9723, 0.0463, 0.5553, 0.6583, 0.8464, 0.8484, 0.7126, 0.0644, 0.7378, 0.4145],
+                "brake": [0.0546, 0.964, 0.1282, 0.7179, 0.8961, 0.8907, 0.0543, 0.799, 0.093, 0.7503]},
             landscape="smooth", tags=("archcomplike",),
-            description="Like ARCH-COMP CCx: all four gaps stay above 2 m for 50 s. A hard brake after a fast "
-                        "drive makes a follower come too close; the robustness is the smallest gap."),
+            description="Like ARCH-COMP CCx: in the first 14 s, all four gaps stay above 0.5 m. Only a hard "
+                        "brake right after a fast start makes a follower come that close so early; the robustness "
+                        "is the smallest gap."),
 ]

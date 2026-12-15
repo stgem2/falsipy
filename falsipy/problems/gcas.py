@@ -1,7 +1,7 @@
 """Ground collision avoidance of a diving aircraft, in the spirit of the F16
 benchmark of ARCH-COMP, but with a point-mass model.
 
-The aircraft starts at 2325 ft, flying at 540 ft/s, banked and diving. An
+The aircraft starts at 2336 ft, flying at 540 ft/s, banked and diving. An
 autopilot recovers it in two phases: it first rolls the wings level at
 60 deg/s, keeping the load factor at 1 g, and only then pulls up, raising the
 load factor by 5 g/s up to 5 g, until the flight path is level. The flight path
@@ -26,7 +26,7 @@ from ..problem import Output, Parameter, Problem, System, sample_times
 DT = 0.05
 HORIZON = 15
 G = 32.17
-V0, H0 = 540.0, 2325.0
+V0, H0 = 540.0, 2336.0
 ROLL_RATE = math.radians(60)
 N_MAX, N_RATE = 5.0, 5.0
 
@@ -68,5 +68,5 @@ PROBLEMS = [
             counterexample={"roll": 51, "pitch": -72, "yaw": -45}, landscape="smooth", tags=("archcomplike",),
             description="Like ARCH-COMP F16: the recovery from a banked dive must not hit the ground. Only a "
                         "thin corner of the initial conditions, the steepest dive with the largest bank, loses "
-                        "more than 2325 ft. The yaw does not matter. Three constant inputs, no signals."),
+                        "more than 2336 ft. The yaw does not matter. Three constant inputs, no signals."),
 ]

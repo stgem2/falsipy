@@ -122,11 +122,11 @@ PROBLEMS = [
             description="Shift down from 4th gear within 1 s of shifting up into it: a throttle step "
                         "must come right after the upshift."),
     # ARCH-COMP AT6a/b and AT6abc: reach a speed early without a high engine speed.
-    Problem("car_rpm_speed_4s", CAR, "(always[0,30] rpm < 3000) -> (always[0,4] speed < 35)",
+    Problem("car_rpm_speed_4s", CAR, "(always[0,30] rpm < 3000) -> (always[0,4] speed < 37)",
             counterexample={"throttle": [59.3826, 8.4093, 3.529, 29.2496, 51.8184, 32.2068],
                             "brake": [1.2549, 222.2751, 308.7457, 92.3157, 175.8265, 322.6937]},
             landscape="deceptive", tags=("archcomplike",),
-            description="Like ARCH-COMP AT6a: 35 km/h within 4 s without ever exceeding 3000 rpm. Only a "
+            description="Like ARCH-COMP AT6a: 37 km/h within 4 s without ever exceeding 3000 rpm. Only a "
                         "throttle near 60 % in the first 5 s works, then a low throttle for the rest of the run."),
     Problem("car_rpm_speed_8s", CAR, "(always[0,30] rpm < 3000) -> (always[0,8] speed < 50)",
             counterexample={"throttle": [59.7369, 31.5043, 30.8621, 40.465, 45.4149, 45.5535],
@@ -134,7 +134,7 @@ PROBLEMS = [
             landscape="deceptive", tags=("archcomplike",),
             description="Like ARCH-COMP AT6b: 50 km/h within 8 s without ever exceeding 3000 rpm."),
     Problem("car_rpm_speed_abc", CAR,
-            "(always[0,30] rpm < 3000) -> ((always[0,4] speed < 35) and (always[0,8] speed < 50) and "
+            "(always[0,30] rpm < 3000) -> ((always[0,4] speed < 37) and (always[0,8] speed < 50) and "
             "(always[0,20] speed < 70))",
             counterexample={"throttle": [59.3826, 8.4093, 3.529, 29.2496, 51.8184, 32.2068],
                             "brake": [1.2549, 222.2751, 308.7457, 92.3157, 175.8265, 322.6937]},

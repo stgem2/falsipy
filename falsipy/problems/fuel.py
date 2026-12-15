@@ -91,17 +91,17 @@ FUEL = System("fuel", fuel, [SignalInput("theta", 0, 61.2), Parameter("w", 900, 
 RISE_OR_FALL = "((theta < 8.8 and eventually[0,0.05] theta > 40) or (theta > 40 and eventually[0,0.05] theta < 8.8))"
 
 PROBLEMS = [
-    Problem("fuel_rise_fall", FUEL, f"always[11,45] ({RISE_OR_FALL} -> always[1,4.5] |mu| < 0.08)",
-            counterexample={"theta": [20.9071, 20.709, 39.8521, 20.0253, 30.1468, 57.9948, 0.0703, 22.9838, 30.6126,
-                                      30.2264], "w": 1090.535},
+    Problem("fuel_rise_fall", FUEL, f"always[11,45] ({RISE_OR_FALL} -> always[1,4.5] |mu| < 0.0865)",
+            counterexample={"theta": [60.6718, 58.3777, 23.1666, 0.3328, 24.2675, 57.7956, 0.0071, 25.9019,
+                                      46.6668, 27.9001], "w": 1097.0182},
             landscape="multimodal", tags=("archcomplike",),
             description="Like ARCH-COMP AFC27: 1 to 4.5 s after a large step of the pedal, the air-fuel ratio "
-                        "must be within 8 % again. The requirement is vacuous unless the pedal steps from below 8.8 "
+                        "must be within 8.65 % again. The requirement is vacuous unless the pedal steps from below 8.8 "
                         "to above 40 deg or back; mixes a signal input and a constant (the engine speed)."),
-    Problem("fuel_normal", FUEL, "always[11,50] |mu| < 0.65",
-            counterexample={"theta": [59.2732, 32.9666, 34.9703, 30.2583, 40.5818, 0.0317, 60.0682, 39.9803, 44.6898,
-                                      55.2835], "w": 1056.6904},
+    Problem("fuel_normal", FUEL, "always[11,50] |mu| < 0.75",
+            counterexample={"theta": [18.8606, 26.9379, 25.8304, 57.2246, 42.0931, 29.6152, 51.9524, 8.9374,
+                                      0.0096, 60.7943], "w": 1087.9405},
             landscape="smooth", tags=("archcomplike",),
-            description="Like ARCH-COMP AFC29: the air-fuel ratio stays within 65 % after the start-up. Only a "
+            description="Like ARCH-COMP AFC29: the air-fuel ratio stays within 75 % after the start-up. Only a "
                         "drop of the pedal to almost 0 cuts the fuel long enough to violate it."),
 ]

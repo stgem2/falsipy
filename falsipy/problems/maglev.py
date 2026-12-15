@@ -73,8 +73,8 @@ def maglev(r):
 MAGLEV = System("maglev", maglev, [SignalInput("r", 1, 3)], [Output("y", 0, 6.5)], horizon=HORIZON, sampling_period=DT,
                 parametrization={"r": PiecewiseConstant.uniform(8, HORIZON)})
 
-# The tracking error is small: within 0.005 + 0.03 |r| of the reference.
-CLOSE = "|y - r| <= 0.005 + 0.03 * |r|"
+# The tracking error is small: within 0.013 + 0.03 |r| of the reference.
+CLOSE = "|y - r| <= 0.013 + 0.03 * |r|"
 
 PROBLEMS = [
     Problem("maglev_settle", MAGLEV, f"always[1,37] (not ({CLOSE}) -> eventually[0,2] always[0,1] {CLOSE})",
@@ -83,9 +83,9 @@ PROBLEMS = [
             description="Like ARCH-COMP NN: whenever the ball is off the reference, it must be back and stay "
                         "for 1 s within 2 s. Only some large steps excite the slow, oscillating settling caused "
                         "by the lag of the coil current."),
-    Problem("maglev_overshoot", MAGLEV, "always[0,40] y < 3.36",
+    Problem("maglev_overshoot", MAGLEV, "always[0,40] y < 3.373",
             counterexample={"r": [1.8533, 1.8266, 2.6761, 2.4603, 1.0641, 1.0105, 2.9999, 1.8919]},
             landscape="smooth", tags=("archcomplike",),
-            description="Drop the ball below 3.36 when the reference is at most 3: a large step away from "
+            description="Drop the ball to 3.373 or below when the reference is at most 3: a large step away from "
                         "the magnet overshoots, and how much depends on the state at the step."),
 ]

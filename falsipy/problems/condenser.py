@@ -66,7 +66,7 @@ PROBLEMS = [
             description="Like ARCH-COMP SC: push the pressure out of the band 87.25 +- 0.25 between 30 and 35 s. "
                         "Random flows move it by at most about 0.15; only a flow that alternates with the period "
                         "of the loop, in the right phase, gets out. The scaled robustness is tiny."),
-    Problem("condenser_band_narrow", CONDENSER, "always[30,35] (p >= 87.13 and p <= 87.37)",
+    Problem("condenser_band_narrow", CONDENSER, "always[30,35] (p >= 87.1 and p <= 87.4)",
             counterexample={"F": RESONANT}, landscape="smooth", tags=("archcomplike",),
-            description="condenser_band with a band of +- 0.12: random flows sometimes leave it."),
+            description="condenser_band with a band of +- 0.15: random flows rarely leave it."),
 ]

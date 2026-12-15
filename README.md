@@ -104,10 +104,17 @@ other problems lack: requirements nested three levels deep and conjunctions over
 inputs mixed with signals or alone, a long horizon with a high-dimensional input, a regulated output that must leave
 a narrow band, and the same requirement under two parametrizations.
 
+Most thresholds are set so that uniform random search rarely falsifies the requirement: for 22 of the 28
+analogues it succeeds in fewer than 10 % of runs of 300 tests (see `rnd@300` in [PROBLEMS.md](PROBLEMS.md)), so
+they need a test suite generator that learns from the robustness. A few stay easy on purpose: the gear
+requirements `car_gear1_stable` and `car_gear2_stable`, whose robustness takes only a few values, and
+`car_kickdown_fine`, which shows how much a finer parametrization helps. The other three, `car_speed`,
+`car_kickdown` and `turbine_pitch`, are falsified in 11 to 16 % of runs.
+
 The models are our own, and so are most thresholds, so results on these problems are not comparable with
-ARCH-COMP results. This holds even where the formula is the original one: `car_rpm_speed_4s` and `car_rpm_speed_8s`
-use the formulas of AT6a and AT6b, but on a much simpler car. An ARCH-COMP name such as AT6a always means the original
-benchmark ("Like ARCH-COMP AT6a"). If an analogue here is ever labelled with such a name, it gets the prefix `PY-`,
+ARCH-COMP results. This holds even where the formula is the original one: `car_rpm_speed_8s` uses the formula of
+AT6b, and `car_rpm_speed_4s` that of AT6a with 37 instead of 35 km/h, but on a much simpler car. An ARCH-COMP
+name such as AT6a always means the original benchmark ("Like ARCH-COMP AT6a"). If an analogue here is ever labelled with such a name, it gets the prefix `PY-`,
 e.g. `PY-AT6a`, so that it cannot be mistaken for the original.
 
 | original ARCH-COMP benchmark | analogues here | what they test |

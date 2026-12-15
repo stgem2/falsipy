@@ -1,11 +1,12 @@
 # Falsipy
 
 Falsipy is a synthetic falsification benchmark: 74 falsification problems for cyber-physical systems, written in
-Python only (no MATLAB or Simulink), and a report that summarizes and compares the results of runs. The problems are
+Python only. It contains a reporting tool that summarizes and compares the results of runs. The problems are
 described without reference to any falsification tool: a tool runs them through `System.execute` or the JSON export
-and writes result files that the report reads. [stgem](https://github.com/stgem2/stgem/tree/main/benchmark/stgem)
-has a harness that runs its test suite generators on Falsipy, calibrates the problems and checks their
-counterexamples.
+and writes result files that the report reads.
+
+[stgem](https://github.com/stgem2/stgem/tree/main/benchmark/stgem) has a harness that runs its test generators 
+on Falsipy, calibrates the problems and checks their counterexamples.
 
 ## Installation
 
